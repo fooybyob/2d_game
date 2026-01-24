@@ -1,0 +1,45 @@
+import sys , pygame,random
+pygame.init()
+
+size = width, height = 1000,500
+
+
+
+speed=[[random.choice([-10,10]),random.choice([-10,10])]
+,[random.choice([-3,3]),random.choice([-3,3])]
+,[random.choice([-6,6]),random.choice([-6,6])]
+,[random.choice([-5,5]),random.choice([-5,5])]]
+black =111,0,0
+screen =pygame.display.set_mode(size)
+
+ball=pygame.Surface((50,50),pygame.SRCALPHA)
+pygame.draw.circle(ball, (255, 255, 255), (50, 50), 100)
+ballrect=ball.get_rect(center=(50,50))
+
+ball1=pygame.Surface((50,50),pygame.SRCALPHA)
+pygame.draw.circle(ball1, (255, 255, 255), (50, 50), 100)
+ballrect1=ball1.get_rect(bottomright=(100,100))
+
+delta =pygame.time.Clock()
+
+while True:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            sys.exit()
+    
+    ballrect = ballrect.move(speed[0])
+    ballrect1 =ballrect1.move(speed[1])
+    if ballrect.left<=0 or ballrect.right >= width :
+        speed[0][0]=-speed[0][0]
+    if ballrect1.left<=0 or ballrect1.right >= width:
+        speed[1][0]=-speed[1][0]
+    if ballrect.top<=0 or ballrect.bottom >= height :
+        speed[0][1]=-speed[0][1]
+    if ballrect1.top<=0 or ballrect1.bottom >= height:
+        speed[1][1]=-speed[1][1]
+
+    screen.fill(black)
+    screen.blit(ball,ballrect)
+    screen.blit(ball1,ballrect1)
+    pygame.display.flip()
+    delta.tick(60)
