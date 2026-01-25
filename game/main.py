@@ -12,6 +12,7 @@ def main():
     start_time = pygame.time.get_ticks() #milliseconds
     countdown=15 #seconds
     coin_counter=0
+    game_outcome=0
 
     # Load images
     player_img = pygame.image.load('game/assets/images/player.png').convert_alpha()
@@ -31,8 +32,12 @@ def main():
     font_rq = pygame.font.Font('game/assets/fonts/KiwiSoda.ttf',100)
     surf = font_rq.render('Quit',True, 'white')
     surf1= font_rq.render('Restart',True,'white')
+    surf_c = font_rq.render(f"Collected Coins:{coin_counter}",True,'white')
     button = pygame.Rect(400,600,190,200)
     button1 = pygame.Rect(330,100,350,100)
+
+    button_w = pygame.Rect(400,600,190,200)
+    button1_w = pygame.Rect(330,100,350,100)
 
 
 
@@ -107,7 +112,7 @@ def main():
         # Event handling
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                running = False
+                sys.exit()
 
         elapsed_time = (pygame.time.get_ticks()-start_time)/1000
         remaining_time =int(max(0,countdown-elapsed_time))
@@ -169,40 +174,75 @@ def main():
             
 
         if remaining_time<=0:
-            screen.blit(you_won,(400,200))
+            screen.blit(you_won,(400,200))#delete
+            game_outcome=1
             running=False
         pygame.display.update()
         clock.tick(60)
 
+
+    surf_c = font_rq.render(f"Collected Coins:{coin_counter}",True,'white')
     end_screen = True
-    while end_screen:
-        screen.blit(game_over, (0,0))
+    if game_outcome==0:
+    
+        while end_screen:
+            screen.blit(game_over, (0,0))
 
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                end_screen = False
-
-            if event.type == pygame.MOUSEBUTTONDOWN:
-                if button.collidepoint(event.pos):
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
                     end_screen = False
-                if button1.collidepoint(event.pos):
-                    main()
 
-        a, b = pygame.mouse.get_pos()
-        if button1.collidepoint((a, b)):
-            pygame.draw.rect(screen, (255,0,0), button1)
-        else:
-            pygame.draw.rect(screen, (210,0,20), button1)
-        
-        if button.collidepoint((a, b)):
-            pygame.draw.rect(screen, (255,0,0), button)
-        else:
-            pygame.draw.rect(screen, (210,0,20), button)
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if button.collidepoint(event.pos):
+                        end_screen = False
+                    if button1.collidepoint(event.pos):
+                        main()
 
-        screen.blit(surf, (button.x+5, button.y+5))
-        screen.blit(surf1, (button1.x+5, button1.y+5))
-        pygame.display.update()
-        clock.tick(60)
+            a, b = pygame.mouse.get_pos()
+            if button1.collidepoint((a, b)):
+                pygame.draw.rect(screen, (255,0,0), button1)
+            else:
+                pygame.draw.rect(screen, (210,0,20), button1)
+            
+            if button.collidepoint((a, b)):
+                pygame.draw.rect(screen, (255,0,0), button)
+            else:
+                pygame.draw.rect(screen, (210,0,20), button)
+
+            screen.blit(surf_c,(160,button.y-100))
+            screen.blit(surf, (button.x+5, button.y+5))
+            screen.blit(surf1, (button1.x+5, button1.y+5))
+            pygame.display.update()
+            clock.tick(60)
+    else:
+        while end_screen:
+            screen.blit(you_won, (0,0))
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    end_screen = False
+
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if button_w.collidepoint(event.pos):
+                        end_screen = False
+                    if button1_w.collidepoint(event.pos):
+                        main()
+
+            a, b = pygame.mouse.get_pos()
+            if button1_w.collidepoint((a, b)):
+                pygame.draw.rect(screen, (0,255,0), button1_w)
+            else:
+                pygame.draw.rect(screen, (0,210,20), button1_w)
+            
+            if button_w.collidepoint((a, b)):
+                pygame.draw.rect(screen, (0,255,0), button_w)
+            else:
+                pygame.draw.rect(screen, (0,210,20), button_w)
+
+            screen.blit(surf_c,(160,button.y-100))
+            screen.blit(surf, (button_w.x+5, button_w.y+5))
+            screen.blit(surf1, (button1_w.x+5, button1_w.y+5))
+            pygame.display.update()
+            clock.tick(60)
 
     pygame.quit()
     sys.exit()
