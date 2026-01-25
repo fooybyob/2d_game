@@ -16,9 +16,10 @@ class Enemy(GameObject):
 
     def move(self):
         self.pos = self.pos.move(self.speed_table)
+        randomness=random.uniform(0.1,0.15)
 
         if self.pos.left <= 0 or self.pos.right >= WIDTH:
-            self.speed_table[0] = -self.speed_table[0]
+            self.speed_table[0] = -self.speed_table[0]+randomness
 
         if self.pos.top <= 0 or self.pos.bottom >= HEIGHT:
-            self.speed_table[1] = -self.speed_table[1]
+            self.speed_table[1] = -self.speed_table[1]+randomness

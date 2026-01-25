@@ -44,49 +44,53 @@ traps.extend(trap)
 
 
 coins=[]
-x=250
-y=250
+x=0
+y=0
+spacing=100
+size=10
 #  for i in range(16):
 #     coins.append(Level_ups(coin,x,y))
 #     x+=50
 #     y+=50
-coins.append(Level_ups(coin,x,y))
-coins.append(Level_ups(coin,x+50,y))
-coins.append(Level_ups(coin,x+100,y))
-coins.append(Level_ups(coin,x+150,y))
-coins.append(Level_ups(coin,x+200,y))
-coins.append(Level_ups(coin,x,y+50))
-coins.append(Level_ups(coin,x,y+100))
-coins.append(Level_ups(coin,x,y+150))
-coins.append(Level_ups(coin,x,y+200))
-coins.append(Level_ups(coin,x+200,y+50))
-coins.append(Level_ups(coin,x+200,y+100))
-coins.append(Level_ups(coin,x+200,y+150))
-coins.append(Level_ups(coin,x+200,y+200))
-coins.append(Level_ups(coin,x+50,y+200))
-coins.append(Level_ups(coin,x+100,y+200))
-coins.append(Level_ups(coin,x+150,y+200))
-coins.append(Level_ups(coin,x+200,y+200))
+end = True
+n=random.randint(1, 4)
+picked=[False,False,False,False]
 
 
-
+while  end:
+    if picked[0]==False and n==1:
+        for i in range(1,size):
+            coins.append(Level_ups(coin,x+i*spacing,y))
+        picked[0]=True
+    if picked[1]==False and n==2:
+        for i in range(1,size):
+            coins.append(Level_ups(coin,x+i*spacing,y+(size-1)*spacing))
+        picked[1]=True
+    if picked[2]==False and n==3:
+        for i in range(1,size):
+            coins.append(Level_ups(coin,x,y+i*spacing))
+        picked[2]=True
+    if picked[3]==False and n==4:
+        for i in range(1,size):
+            coins.append(Level_ups(coin,x+(size-1)*spacing,y+i*spacing))
+        picked[3]=True
+    n=random.randint(1, 4)
+    if all(picked):
+        end = False
         
-
-
-
 
 
 
 
 # Enemies
 enemy = []
-for x in range(0):
+for x in range(10):
     n = random.randint(3, 5)
     e = Enemy(cube_img, x*40, n)
     enemy.append(e)
 
 running = True
-flag=15
+
 while running:
 
     screen.blit(background, (0, 0))
@@ -101,16 +105,11 @@ while running:
     remaining_time =int(max(0,countdown-elapsed_time))
     
     text=font.render(f"Time:{remaining_time}",True,(255,255,255))
-    screen.blit(text,(700,20))
+    screen.blit(text,(750,20))
     text=font.render(f"Coins:{coin_counter}",True,(255,255,255))
     screen.blit(text,(10,20))
 
-   
-    if remaining_time==len(coins) and flag==remaining_time:
-        screen.blit(coins[remaining_time-1].image,coins[remaining_time-1].pos)
-    elif remaining_time==len(coins) and flag !=remaining_time:
-        flag-=1
-        coins.remove(coins[remaining_time])
+ 
         
        
 
@@ -151,10 +150,15 @@ while running:
                 e.speed_table[0]=-e.speed_table[0]
                 e.speed_table[1]=-e.speed_table[1]
 
-    for coin in coins:
-        if coin.coin_mask.overlap(p.mask,(p.pos.right-coin.pos.right,p.pos.top-coin.pos.top)):
-            coins.remove(coin)
+    
+    if coins:
+        if running !=False:
+            screen.blit(coins[0].image,coins[0].pos)
+        if coins[0].coin_mask.overlap(p.mask,(p.pos.right-coins[0].pos.right,p.pos.top-coins[0].pos.top)):
+            coins.remove(coins[0])
             coin_counter+=1
+           
+
         
 
     if remaining_time<=0:
