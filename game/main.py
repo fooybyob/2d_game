@@ -5,9 +5,6 @@ from trap import Trap
 from level_ups import Level_ups
 
 def main():
-    pygame.init()
-    screen = pygame.display.set_mode((1024, 720))
-    clock = pygame.time.Clock()
 
     start_time = pygame.time.get_ticks() #milliseconds
     countdown=15 #seconds
@@ -29,7 +26,6 @@ def main():
 
     font = pygame.font.Font('game/assets/fonts/KiwiSoda.ttf',80)
 
-    font_rq = pygame.font.Font('game/assets/fonts/KiwiSoda.ttf',100)
     surf = font_rq.render('Quit',True, 'white')
     surf1= font_rq.render('Restart',True,'white')
     surf_c = font_rq.render(f"Collected Coins:{coin_counter}",True,'white')
@@ -97,7 +93,7 @@ def main():
 
     # Enemies
     enemy = []
-    for x in range(5):
+    for x in range(10):
         n = random.randint(3, 5)
         e = Enemy(cube_img, x*40, n)
         enemy.append(e)
@@ -248,6 +244,57 @@ def main():
     sys.exit()
 
 
-main()
+done =0 
 
+if done == 0:
+    pygame.init()
+    screen = pygame.display.set_mode((1024, 720))
+    clock = pygame.time.Clock()
+    menu_screen=True
+    font_rq = pygame.font.Font('game/assets/fonts/KiwiSoda.ttf',100)
+    surf_mp= font_rq.render('Play',True,'white')
+    button_mp= pygame.Rect(400,200,190,105)
+
+    surf_mq = font_rq.render('Quit',True, 'white')
+    button_mq = pygame.Rect(400,500,190,100)
+
+    surf_game_name= font_rq.render('Cuber', True ,'white')
+    black=(0,0,0)
+    screen.fill(black)
+
+
+
+    while menu_screen:
+        screen.fill(black)
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if button_mq.collidepoint(event.pos):
+                    pygame.quit()
+                    sys.exit()
+                if button_mp.collidepoint(event.pos):
+                    main()
+                    menu_screen=False
+
+        a, b = pygame.mouse.get_pos()
+        if button_mp.collidepoint((a, b)):
+            pygame.draw.rect(screen, (0,255,0), button_mp)
+        else:
+            pygame.draw.rect(screen, (0,210,20), button_mp)
+            
+        if button_mq.collidepoint((a, b)):
+            pygame.draw.rect(screen, (255,0,0), button_mq)
+        else:
+            pygame.draw.rect(screen, (210,0,20), button_mq)
+
+        screen.blit(surf_mq, (button_mq.x+5, button_mq.y+5))
+        screen.blit(surf_mp, (button_mp.x+5, button_mp.y+5))
+        screen.blit(surf_game_name, (375,355))
+        pygame.display.update()
+        clock.tick(60)
+        done +=1
+main()
 
